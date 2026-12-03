@@ -16,13 +16,14 @@
 }
 
 /* ===== Eerste scherm: foto + knoppenband ===== */
-/* --pi-hero-offset = hoogte van de header, gemeten in pratical-info.ts.
+/* --header-h = hoogte van de header, gemeten in index.html (vóór de eerste
+   paint) en bijgehouden in page-header.ts.
    Samen vullen foto en knoppenband precies de rest van het scherm. */
 .pi-hero {
   display: flex;
   flex-direction: column;
-  height: calc(100vh - var(--pi-hero-offset, 180px));
-  height: calc(100dvh - var(--pi-hero-offset, 180px));
+  height: calc(100vh - var(--header-h, 180px));
+  height: calc(100dvh - var(--header-h, 180px));
   min-height: 440px;
 }
 

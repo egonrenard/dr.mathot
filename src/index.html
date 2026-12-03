@@ -193,5 +193,17 @@
 </head>
 <body>
   <app-root></app-root>
+  <!-- Meet de headerhoogte meteen, vóór de eerste paint, zodat de foto op
+       Home / Praktische info niet eerst met een geschatte hoogte verschijnt
+       en daarna verspringt. PageHeader houdt de waarde daarna bij. -->
+  <script>
+    (function () {
+      var h = document.querySelector('.header-container');
+      if (h) {
+        var b = h.getBoundingClientRect().bottom + window.scrollY;
+        document.documentElement.style.setProperty('--header-h', Math.round(b) + 'px');
+      }
+    })();
+  </script>
 </body>
 </html>

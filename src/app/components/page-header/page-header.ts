@@ -1,4 +1,12 @@
-import { Component, computed, inject, ChangeDetectionStrategy } from '@angular/core';
+import {
+  Component,
+  ChangeDetectionStrategy,
+  DestroyRef,
+  ElementRef,
+  afterNextRender,
+  computed,
+  inject,
+} from '@angular/core';
 import { NavigationBar } from '../navigation-bar/navigation-bar';
 import { NavigationBarMobile } from '../navigation-bar-mobile/navigation-bar-mobile';
 import { LanguageService, SupportedLanguage } from '../../services/language';
@@ -13,6 +21,28 @@ import { LanguageService, SupportedLanguage } from '../../services/language';
 export class PageHeader {
   readonly languageService = inject(LanguageService);
   readonly availableLanguages = this.languageService.supportedLanguages;
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+
+  constructor() {
+    // Houdt --header-h (op <html>) gelijk aan de onderkant van de header.
+    // De eerste meting gebeurt al in index.html vóór de eerste paint; hier
+    // volgen we wijzigingen op (lettertype/logo geladen, resize, ...).
+    // Home en Praktische info gebruiken dit om hun foto precies het
+    // resterende scherm te laten vullen.
+    const destroyRef = inject(DestroyRef);
+    afterNextRender(() => {
+      const header = this.host.nativeElement.querySelector<HTMLElement>('.header-container');
+      if (!header) return;
+      const update = () => {
+        const bottom = header.getBoundingClientRect().bottom + window.scrollY;
+        document.documentElement.style.setProperty('--header-h', `${Math.round(bottom)}px`);
+      };
+      update();
+      const observer = new ResizeObserver(update);
+      observer.observe(header);
+      destroyRef.onDestroy(() => observer.disconnect());
+    });
+  }
 
   readonly navButtons = computed(() => [
     {
