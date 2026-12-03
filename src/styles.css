@@ -9,10 +9,17 @@
   --olivia-black: #37393e;
   /* Primary Colors */
   --primary-color: #e8b4bc;
+  /* Primary op 80/60/40 % "transparantie", maar als vaste kleur:
+     #e8b4bc gemengd met wit, zoals het er transparant op wit zou uitzien */
+  --primary-80-color: #edc3c9;
+  --primary-60-color: #f1d2d7;
+  --primary-40-color: #f6e1e4;
+  --primary-20-color: #faf0f2;
+  --primary-10-color: #fdf8f8;
   --secondary-color: #f7f7f7;
 
   /* Background Colors */
-  --background-light: #a763770e;
+  --background-light: var(--primary-10-color);
 
   --surface-elevated: #fef8edc2;
   --surface-stroke: #8f7e6a33;

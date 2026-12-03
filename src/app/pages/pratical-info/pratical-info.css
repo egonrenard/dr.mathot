@@ -2,140 +2,266 @@
   box-sizing: border-box;
   display: block;
   width: 100%;
+
+  /* Tweede themakleur voor de afwisselende banden */
+  --pi-alt: var(--primary-40-color);
+  /* Zijmarge van de inhoud, gelijk aan de rest van de site */
+  --pi-side: 6vw;
 }
 
 .pratical-info-page {
   display: flex;
   flex-direction: column;
-  margin: 0 auto;
-  padding: 8vh 10vw;
-  padding: 8dvh 10dvw;
-  gap: 2.2rem;
   cursor: default;
+}
+
+/* ===== Eerste scherm: foto + knoppenband ===== */
+/* --pi-hero-offset = hoogte van de header, gemeten in pratical-info.ts.
+   Samen vullen foto en knoppenband precies de rest van het scherm. */
+.pi-hero {
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - var(--pi-hero-offset, 180px));
+  height: calc(100dvh - var(--pi-hero-offset, 180px));
+  min-height: 440px;
+}
+
+/* ===== Foto met titel erop ===== */
+.pi-photo {
   position: relative;
+  margin: 0;
+  width: 100%;
+  flex: 1 1 auto;
+  min-height: 0;
   overflow: hidden;
 }
 
-.home-image-container {
-  position: absolute;
-  top: -3vh;
-  top: -3dvh;
-  left: 0;
-  width: 100%;
-  z-index: 0;
-  margin: 0;
-  z-index: 1;
+.pi-hero .pi-intro {
+  flex: 0 0 auto;
 }
 
-.home-image {
+/* Donkere overlay: sterkst linksonder (achter de tekst), naar rechtsboven toe
+   verdwijnt hij zodat de foto zelf helder blijft */
+.pi-photo-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  padding: 0 var(--pi-side) 3rem;
+  background:
+    linear-gradient(0deg, rgba(30, 20, 23, 0.72) 0%, rgba(30, 20, 23, 0.35) 40%, rgba(30, 20, 23, 0) 70%),
+    linear-gradient(90deg, rgba(30, 20, 23, 0.45) 0%, rgba(30, 20, 23, 0) 60%);
+}
+
+.pi-photo-text {
+  max-width: 760px;
+}
+
+.pi-photo-text h1 {
+  margin: 0 0 0.6rem;
+  color: var(--olivia-cream);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
+}
+
+.pi-photo-text .pi-intro-text {
+  color: var(--olivia-cream);
+  opacity: 0.95;
+}
+
+.pi-photo img {
   width: 100%;
+  height: 100%;
   display: block;
-  opacity: 0.75;
+  object-fit: cover;
+  object-position: center 28%;
 }
 
-.image-caption {
+.pi-photo-credit {
   position: absolute;
-  top: 4vh;
-  top: 4dvh;
-  left: 1vw;
-  left: 1dvw;
-  z-index: 2;
+  right: 1vw;
+  bottom: 10px;
   font-size: 0.75rem;
   color: white;
-  opacity: 0.8;
+  opacity: 0.85;
   background: rgba(0, 0, 0, 0.534);
   padding: 2px 6px;
   border-radius: 3px;
 }
 
-p {
-  margin-bottom: 1.5rem;
+/* ===== Banden ===== */
+.pi-band {
+  padding: 3rem var(--pi-side);
+  scroll-margin-top: 0;
+  background: var(--background-light);
 }
 
-.pratical-info-hero {
+.pi-band--alt {
+  background: var(--pi-alt);
+}
+
+.pi-band--accent {
+  background: var(--button-active);
+  color: #ffffff;
+}
+
+.pi-inner {
   width: 100%;
-  background: #fffdf9e5;
-  margin-bottom: 1rem;
-  position: relative;
-  z-index: 2;
-  padding: 1rem 1.2rem;
-  border-radius: 12px;
-  -webkit-border-radius: 12px;
-  -moz-border-radius: 12px;
-  -ms-border-radius: 12px;
-  -o-border-radius: 12px;
 }
 
-.pratical-info-hero h1 {
-  margin-bottom: 0.5rem;
+/* Snelkoppelingen-band: donkerrood, direct onder de foto */
+.pi-band.pi-intro {
+  padding-top: 1.6rem;
+  padding-bottom: 1.6rem;
+  background: var(--button-active);
 }
 
-.pratical-info-intro {
-  color: var(--text-color);
+/* Knoppen op donkerrood: crème rand en tekst, bij hover gevuld */
+.pi-intro .pi-chips button {
+  color: var(--olivia-cream);
+  background: var(--button-active);
+  border-color: rgba(254, 248, 237, 0.6);
+}
+
+/* Hover zoals de donkere knop op de homepagina; de lichte rand blijft */
+.pi-intro .pi-chips button:hover,
+.pi-intro .pi-chips button:focus-visible {
+  color: var(--button-active);
+  background: var(--primary-color);
+  border-color: rgba(254, 248, 237, 0.6);
+  transform: translateY(-1px);
+  box-shadow: 1px 2px 4px rgba(0, 0, 0, 0.212);
+}
+
+.pi-intro-text {
+  margin: 0;
+  max-width: 760px;
+  line-height: 1.65;
   opacity: 0.9;
   font-size: 1.05rem;
-  max-width: 800px;
-  line-height: 1.6;
 }
 
-.pratical-info-content {
+.pi-chips {
   display: flex;
-  flex-direction: column;
-  gap: 2.5rem;
-  position: relative;
-  z-index: 2;
+  flex-wrap: wrap;
+  gap: 0.6rem;
 }
 
-.pratical-info-paragraph {
-  font-style: italic;
-  opacity: 0.9;
-  margin-top: 1rem;
+.pi-chips button {
+  font-family: var(--font-type-title);
+  font-size: 0.95rem;
+  color: var(--button-active);
+  background: var(--background-light);
+  border: 1px solid var(--border-color-light);
+  border-radius: 999px;
+  padding: 0.45rem 1rem;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
-.pratical-info-subtitle {
-  font-size: 1.2rem;
-  font-weight: bold;
-  margin: 1rem 0;
+.pi-chips button:hover,
+.pi-chips button:focus-visible {
+  background: var(--button-active);
+  border-color: var(--button-active);
+  color: var(--olivia-cream);
+  outline: none;
 }
 
-.pratical-info-content ul:not(.file-list) {
-  margin: 0.5rem 0 1rem 0;
-  padding-left: 1.5rem;
+/* Rij: titel links, inhoud rechts (op grote schermen) */
+.pi-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.9rem;
+}
+
+.pi-row h2 {
+  margin: 0;
+  font-family: var(--font-type-title);
+  font-weight: 500;
+  font-size: 1.55rem;
+  line-height: 1.25;
+  color: var(--button-active);
+}
+
+.pi-band--accent .pi-row h2 {
+  color: #ffffff;
+}
+
+.pi-row ul:not(.pi-file-list) {
+  margin: 0;
+  padding-left: 1.3rem;
   list-style-type: disc;
   list-style-position: outside;
 }
 
-.pratical-info-content ul:not(.file-list) li {
-  margin-bottom: 0.5rem;
+.pi-row ul:not(.pi-file-list) li {
+  margin-bottom: 0.6rem;
   line-height: 1.6;
-  color: var(--text-color);
-  font-size: 1rem;
 }
 
-.file-list {
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-  list-style: none;
+.pi-row p {
+  margin: 0 0 0.9rem;
+  line-height: 1.65;
 }
 
-#preparation-documents {
-  scroll-margin-top: 1.5rem;
+.pi-band--accent p {
+  color: #ffffff;
+  opacity: 0.95;
 }
 
-.pratical-info-jump-link {
-  margin-left: 0.5rem;
-  color: var(--text-color);
-  text-decoration: none;
+/* Knop in de donkerrode band, zonder pijltje.
+   Achtergrond = de lichte achtergrondkleur van de site (--background-light).
+   Die variabele is half doorzichtig, dus hier als vaste kleur (#fbf6f7),
+   anders zou het donkerrood erdoor schijnen. */
+.pi-button {
+  margin-top: 0.4rem;
+  font-family: var(--font-type-title);
   font-weight: 500;
-  border-bottom: 1px solid var(--text-color);
-  width: fit-content;
-  transition: border-bottom-color 0.2s ease;
+  font-size: 1rem;
+  color: var(--button-active);
+  background: #fbf6f7;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 999px;
+  padding: 0.75rem 1.6rem;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
-.pratical-info-jump-link:hover {
+/* Hover: zacht roze uit het thema, met hetzelfde effect als de andere knoppen */
+.pi-button:hover,
+.pi-button:focus-visible {
   color: var(--button-active);
-  border-bottom-color: var(--button-active);
+  background: var(--primary-color);
+  transform: translateY(-1px);
+  box-shadow: 1px 2px 4px rgba(0, 0, 0, 0.212);
+  outline: none;
+}
+
+/* Documenten */
+.pi-subtitle {
+  margin: 1.8rem 0 0.8rem;
+  font-family: var(--font-type-title);
+  font-weight: 500;
+  font-size: 1.2rem;
+  color: var(--text-color);
+}
+
+.pi-file-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  list-style: none;
+  margin: 0.4rem 0 0.6rem;
+  padding: 0;
+  scroll-margin-top: 1.5rem;
 }
 
 a {
@@ -143,61 +269,46 @@ a {
   text-decoration: none;
 }
 
-@media (max-width: 768px) {
-  .pratical-info-page {
-    gap: 1.5rem;
+/* ===== Grotere schermen ===== */
+@media (min-width: 768px) {
+  :host {
+    --pi-side: 10vw;
   }
 
-  .pratical-info-content {
-    gap: 1.8rem;
-  }
-
-  .home-image {
-    opacity: 0.65;
+  .pi-band {
+    padding: 3.5rem var(--pi-side);
   }
 }
 
-@media (max-width: 480px) {
-  .home-image {
-    opacity: 0.6;
+@media (min-width: 1024px) {
+  .pi-row {
+    grid-template-columns: minmax(220px, 300px) 1fr;
+    gap: 3rem;
+  }
+
+  .pi-file-list {
+    grid-template-columns: 1fr 1fr;
   }
 }
 
 @media (min-width: 1240px) {
-  .pratical-info-page {
-    padding: 8vh 12vw;
-    padding: 8dvh 12dvw;
+  :host {
+    --pi-side: 12vw;
   }
 }
 
 @media (min-width: 1440px) {
-  .pratical-info-page {
-    padding: 8vh 14vw;
-    padding: 8dvh 14dvw;
+  :host {
+    --pi-side: 14vw;
+  }
+
+  .pi-band {
+    padding: 4rem var(--pi-side);
   }
 }
 
 @media (min-width: 1800px) {
-  .pratical-info-page {
-    padding: 8vh 16vw;
-    padding: 8dvh 16dvw;
-  }
-}
-
-@media (min-width: 768px) {
-  .pratical-info-hero {
-    padding: 1rem 1.2rem;
-  }
-}
-
-@media (min-width: 1240px) {
-  .pratical-info-hero {
-    padding: 1rem 1.4rem;
-  }
-}
-
-@media (min-width: 1400px) {
-  .pratical-info-hero {
-    padding: 1rem 1.6rem;
+  :host {
+    --pi-side: 16vw;
   }
 }

@@ -120,26 +120,23 @@ p {
   visibility: visible;
 }
 
-.fade-image.active-image {
-  opacity: 1;
-  transition: opacity .45s ease-in;
-}
-
+/* Crossfade: de vorige foto blijft volledig zichtbaar onder de nieuwe,
+   terwijl de nieuwe erbovenop infadet. Zo is de kaart nooit half leeg. */
 .fade-image.leaving-image {
-  opacity: 0;
-  transition: opacity .45s ease-out;
+  z-index: 1;
+  opacity: 1;
 }
 
-.fade-image.entering-image {
+.fade-image.active-image {
+  z-index: 2;
   opacity: 1;
-  transition: opacity .45s ease-in;
+  transition: opacity 0.8s ease-in-out;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .fade-image,
   .fade-image.active-image,
-  .fade-image.leaving-image,
-  .fade-image.entering-image {
+  .fade-image.leaving-image {
     transition: none !important;
   }
 }

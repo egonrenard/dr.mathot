@@ -1,19 +1,50 @@
 <div class="pratical-info-page">
-  <header class="pratical-info-hero">
-    <h1>{{ languageService.t('pages.practicalInfo.title') }}</h1>
-    <p class="pratical-info-intro">{{ languageService.t('pages.practicalInfo.intro') }}</p>
-  </header>
-
-  <figure class="home-image-container">
+  <!-- Eerste scherm: foto + knoppenband vullen samen de ruimte onder de header -->
+  <div class="pi-hero">
+  <!-- Foto met titel en inleiding erop -->
+  <header class="pi-photo">
     <img
       src="/images/Dr.Olivia3.jpg"
       alt="{{ languageService.t('home.profileImageAlt') }}"
-      class="home-image"
+      fetchpriority="high"
     />
-    <figcaption class="image-caption">© Bernal Revert</figcaption>
-  </figure>
-  <main class="pratical-info-content">
-    <collapse-box title="{{ languageService.t('pages.practicalInfo.section1Title') }}">
+    <div class="pi-photo-overlay">
+      <div class="pi-photo-text">
+        <h1>{{ languageService.t('pages.practicalInfo.title') }}</h1>
+        <p class="pi-intro-text">{{ languageService.t('pages.practicalInfo.intro') }}</p>
+      </div>
+    </div>
+    <span class="pi-photo-credit">© Bernal Revert</span>
+  </header>
+
+  <!-- Snelkoppelingen -->
+  <div class="pi-band pi-intro">
+    <div class="pi-inner">
+      <nav class="pi-chips">
+        <button type="button" (click)="scrollToSection('pi-appointments')">
+          {{ languageService.t('pages.practicalInfo.section1Title') }}
+        </button>
+        <button type="button" (click)="scrollToSection('pi-preparation')">
+          {{ languageService.t('pages.practicalInfo.section2Title') }}
+        </button>
+        <button type="button" (click)="scrollToSection('pi-results')">
+          {{ languageService.t('pages.practicalInfo.section3Title') }}
+        </button>
+        <button type="button" (click)="scrollToSection('pi-fees')">
+          {{ languageService.t('pages.practicalInfo.section4Title') }}
+        </button>
+        <button type="button" (click)="scrollToSection('pi-documents')">
+          {{ languageService.t('pages.practicalInfo.section5Title') }}
+        </button>
+      </nav>
+    </div>
+  </div>
+  </div>
+
+  <!-- Afspraken -->
+  <section id="pi-appointments" class="pi-band">
+    <div class="pi-inner pi-row">
+      <h2>{{ languageService.t('pages.practicalInfo.section1Title') }}</h2>
       <ul>
         <li>{{ languageService.t('pages.practicalInfo.section1List1') }}</li>
         <li>{{ languageService.t('pages.practicalInfo.section1List2') }}</li>
@@ -22,9 +53,13 @@
         <li>{{ languageService.t('pages.practicalInfo.section1List5') }}</li>
         <li>{{ languageService.t('pages.practicalInfo.section1List6') }}</li>
       </ul>
-    </collapse-box>
+    </div>
+  </section>
 
-    <collapse-box title="{{ languageService.t('pages.practicalInfo.section2Title') }}">
+  <!-- Uw raadpleging voorbereiden -->
+  <section id="pi-preparation" class="pi-band pi-band--alt">
+    <div class="pi-inner pi-row">
+      <h2>{{ languageService.t('pages.practicalInfo.section2Title') }}</h2>
       <ul>
         <li>{{ languageService.t('pages.practicalInfo.section2List1') }}</li>
         <li>{{ languageService.t('pages.practicalInfo.section2List2') }}</li>
@@ -34,13 +69,35 @@
         <li>{{ languageService.t('pages.practicalInfo.section2List6') }}</li>
         <li>{{ languageService.t('pages.practicalInfo.section2List7') }}</li>
       </ul>
-    </collapse-box>
+    </div>
+  </section>
 
-    <collapse-box title="{{ languageService.t('pages.practicalInfo.section3Title') }}">
+  <!-- Opvallende band: consultatie voorbereiden -->
+  <section class="pi-band pi-band--accent">
+    <div class="pi-inner pi-row">
+      <h2>{{ languageService.t('pages.practicalInfo.section5Paragraph4') }}</h2>
+      <div>
+        <p>{{ languageService.t('pages.practicalInfo.section5PreparationSummary1') }}</p>
+        <p>{{ languageService.t('pages.practicalInfo.section5PreparationSummary2') }}</p>
+        <button type="button" class="pi-button" (click)="scrollToSection('preparation-documents')">
+          {{ languageService.t('pages.practicalInfo.section5DocumentsButton') }}
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Resultaten & opvolging -->
+  <section id="pi-results" class="pi-band">
+    <div class="pi-inner pi-row">
+      <h2>{{ languageService.t('pages.practicalInfo.section3Title') }}</h2>
       <p>{{ languageService.t('pages.practicalInfo.section3Paragraph1') }}</p>
-    </collapse-box>
+    </div>
+  </section>
 
-    <collapse-box title="{{ languageService.t('pages.practicalInfo.section4Title') }}">
+  <!-- Erelonen & betaling -->
+  <section id="pi-fees" class="pi-band pi-band--alt">
+    <div class="pi-inner pi-row">
+      <h2>{{ languageService.t('pages.practicalInfo.section4Title') }}</h2>
       <ul>
         <li>{{ languageService.t('pages.practicalInfo.section4List1') }}</li>
         <li>{{ languageService.t('pages.practicalInfo.section4List2') }}</li>
@@ -50,107 +107,97 @@
         <li>{{ languageService.t('pages.practicalInfo.section4List6') }}</li>
         <li>{{ languageService.t('pages.practicalInfo.section4List7') }}</li>
       </ul>
-    </collapse-box>
+    </div>
+  </section>
 
-    <collapse-box title="{{ languageService.t('pages.practicalInfo.section5Title') }}">
-      <p [innerHTML]="languageService.t('pages.practicalInfo.section5Paragraph1')"></p>
-      <p>{{ languageService.t('pages.practicalInfo.section5Paragraph2') }}</p>
+  <!-- Nuttige documenten -->
+  <section id="pi-documents" class="pi-band">
+    <div class="pi-inner pi-row">
+      <h2>{{ languageService.t('pages.practicalInfo.section5Title') }}</h2>
+      <div>
+        <p [innerHTML]="languageService.t('pages.practicalInfo.section5Paragraph1')"></p>
+        <p>{{ languageService.t('pages.practicalInfo.section5Paragraph2') }}</p>
+        <p [innerHTML]="languageService.t('pages.practicalInfo.section5Paragraph3')"></p>
 
-      <p>
-        <span [innerHTML]="languageService.t('pages.practicalInfo.section5Paragraph3')"></span>
-        <a class="pratical-info-jump-link" href="" (click)="scrollToPreparationDocuments($event)">
-          {{ languageService.t('pages.practicalInfo.section5PreparationLink') }}
-        </a>
-      </p>
+        <h3 class="pi-subtitle">{{ languageService.t('pages.practicalInfo.section5Paragraph4') }}</h3>
+        <ul id="preparation-documents" class="pi-file-list">
+          <pdf-box>
+            <a href="/documents/preperation_esthetic.pdf" target="_blank">{{
+              languageService.t('pages.practicalInfo.section5Paragraph13')
+            }}</a>
+          </pdf-box>
+          <pdf-box>
+            <a href="/documents/preperation_hypergimentation.pdf" target="_blank">{{
+              languageService.t('pages.practicalInfo.section5Paragraph15')
+            }}</a>
+          </pdf-box>
+          <pdf-box>
+            <a href="/documents/preperation_acne.pdf" target="_blank">{{
+              languageService.t('pages.practicalInfo.section5PdfAcne')
+            }}</a>
+          </pdf-box>
+          <pdf-box>
+            <a href="/documents/preperation_laser.pdf" target="_blank">{{
+              languageService.t('pages.practicalInfo.section5PdfLaser')
+            }}</a>
+          </pdf-box>
+          <pdf-box>
+            <a href="/documents/preperation_nails.pdf" target="_blank">{{
+              languageService.t('pages.practicalInfo.section5PdfNails')
+            }}</a>
+          </pdf-box>
+          <pdf-box>
+            <a href="/documents/preperation_skincheck.pdf" target="_blank">{{
+              languageService.t('pages.practicalInfo.section5PdfSkinCheck')
+            }}</a>
+          </pdf-box>
+        </ul>
 
-      <p class="pratical-info-subtitle">
-        {{ languageService.t('pages.practicalInfo.section5Paragraph4') }}
-      </p>
-      <p>{{ languageService.t('pages.practicalInfo.section5PreparationSummary1') }}</p>
-      <p>{{ languageService.t('pages.practicalInfo.section5PreparationSummary2') }}</p>
-
-      <ul id="preparation-documents" class="file-list">
-        <pdf-box>
-          <a href="/documents/preperation_esthetic.pdf" target="_blank">{{
-            languageService.t('pages.practicalInfo.section5Paragraph13')
-          }}</a>
-        </pdf-box>
-
-        <pdf-box>
-          <a href="/documents/preperation_hypergimentation.pdf" target="_blank">{{
-            languageService.t('pages.practicalInfo.section5Paragraph15')
-          }}</a>
-        </pdf-box>
-        <pdf-box>
-          <a href="/documents/preperation_acne.pdf" target="_blank">{{
-            languageService.t('pages.practicalInfo.section5PdfAcne')
-          }}</a>
-        </pdf-box>
-        <pdf-box>
-          <a href="/documents/preperation_laser.pdf" target="_blank">{{
-            languageService.t('pages.practicalInfo.section5PdfLaser')
-          }}</a>
-        </pdf-box>
-        <pdf-box>
-          <a href="/documents/preperation_nails.pdf" target="_blank">{{
-            languageService.t('pages.practicalInfo.section5PdfNails')
-          }}</a>
-        </pdf-box>
-        <pdf-box>
-          <a href="/documents/preperation_skincheck.pdf" target="_blank">{{
-            languageService.t('pages.practicalInfo.section5PdfSkinCheck')
-          }}</a>
-        </pdf-box>
-      </ul>
-
-      <p class="pratical-info-subtitle">
-        {{ languageService.t('pages.practicalInfo.section5Paragraph5') }}
-      </p>
-
-      <p>{{ languageService.t('pages.practicalInfo.section5SkinCancerIntro') }}</p>
-
-      <ul class="file-list">
-        <pdf-box>
-          <a href="/documents/Brochure_EUROMELANOMA_2026.pdf" target="_blank">{{
-            languageService.t('pages.practicalInfo.section5PdfEuromelanoma')
-          }}</a>
-        </pdf-box>
-        <link-box>
-          <a [href]="languageService.t('pages.practicalInfo.section5List6Url')" target="_blank">
-            {{ languageService.t('pages.practicalInfo.section5List6') }}
-          </a>
-        </link-box>
-        <link-box>
-          <a [href]="languageService.t('pages.practicalInfo.section5List7Url')" target="_blank">
-            {{ languageService.t('pages.practicalInfo.section5List7') }}
-          </a>
-        </link-box>
-        <link-box>
-          <a [href]="languageService.t('pages.practicalInfo.section5List8Url')" target="_blank">
-            {{ languageService.t('pages.practicalInfo.section5List8') }}
-          </a>
-        </link-box>
-        <link-box>
-          <a [href]="languageService.t('pages.practicalInfo.section5List9Url')" target="_blank">
-            {{ languageService.t('pages.practicalInfo.section5List9') }}
-          </a>
-        </link-box>
-        <link-box>
-          <a [href]="languageService.t('pages.practicalInfo.section5List10Url')" target="_blank">
-            {{ languageService.t('pages.practicalInfo.section5List10') }}
-          </a>
-        </link-box>
-        <link-box>
-          <a [href]="languageService.t('pages.practicalInfo.section5List11Url')" target="_blank">
-            {{ languageService.t('pages.practicalInfo.section5List11') }}
-          </a>
-        </link-box>
-        <link-box>
-          <a [href]="languageService.t('pages.practicalInfo.section5List12Url')" target="_blank">
-            {{ languageService.t('pages.practicalInfo.section5List12') }}
-          </a>
-        </link-box>
-      </ul>
-    </collapse-box>
-  </main>
+        <h3 class="pi-subtitle">{{ languageService.t('pages.practicalInfo.section5Paragraph5') }}</h3>
+        <p>{{ languageService.t('pages.practicalInfo.section5SkinCancerIntro') }}</p>
+        <ul class="pi-file-list">
+          <pdf-box>
+            <a href="/documents/Brochure_EUROMELANOMA_2026.pdf" target="_blank">{{
+              languageService.t('pages.practicalInfo.section5PdfEuromelanoma')
+            }}</a>
+          </pdf-box>
+          <link-box>
+            <a [href]="languageService.t('pages.practicalInfo.section5List6Url')" target="_blank">
+              {{ languageService.t('pages.practicalInfo.section5List6') }}
+            </a>
+          </link-box>
+          <link-box>
+            <a [href]="languageService.t('pages.practicalInfo.section5List7Url')" target="_blank">
+              {{ languageService.t('pages.practicalInfo.section5List7') }}
+            </a>
+          </link-box>
+          <link-box>
+            <a [href]="languageService.t('pages.practicalInfo.section5List8Url')" target="_blank">
+              {{ languageService.t('pages.practicalInfo.section5List8') }}
+            </a>
+          </link-box>
+          <link-box>
+            <a [href]="languageService.t('pages.practicalInfo.section5List9Url')" target="_blank">
+              {{ languageService.t('pages.practicalInfo.section5List9') }}
+            </a>
+          </link-box>
+          <link-box>
+            <a [href]="languageService.t('pages.practicalInfo.section5List10Url')" target="_blank">
+              {{ languageService.t('pages.practicalInfo.section5List10') }}
+            </a>
+          </link-box>
+          <link-box>
+            <a [href]="languageService.t('pages.practicalInfo.section5List11Url')" target="_blank">
+              {{ languageService.t('pages.practicalInfo.section5List11') }}
+            </a>
+          </link-box>
+          <link-box>
+            <a [href]="languageService.t('pages.practicalInfo.section5List12Url')" target="_blank">
+              {{ languageService.t('pages.practicalInfo.section5List12') }}
+            </a>
+          </link-box>
+        </ul>
+      </div>
+    </div>
+  </section>
 </div>

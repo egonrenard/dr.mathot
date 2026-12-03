@@ -11,10 +11,8 @@
   padding-left: calc(10dvw + var(--safe-area-left));
   align-items: center;
   justify-content: center;
-  background-color: transparent;
   margin: 0 auto;
   color: var(--text-color);
-  background-color: transparent;
   border-top: 1px solid var(--border-color-light);
 }
 

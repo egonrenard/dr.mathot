@@ -31,8 +31,7 @@ export class ContactBlock implements OnInit, OnDestroy {
   loadedImages = signal<Record<string, boolean>>({});
 
   private readonly imageInterval = 5000;
-  private readonly fadeOutDuration = 450;
-  private readonly fadeInDuration = 450;
+  private readonly fadeInDuration = 800;
 
   private rotationInterval: ReturnType<typeof setInterval> | null = null;
   private startDelayTimeout: ReturnType<typeof setTimeout> | null = null;
@@ -75,15 +74,11 @@ export class ContactBlock implements OnInit, OnDestroy {
   }
 
   isActiveImage(index: number): boolean {
-    return this.transitionState() === 'idle' && this.activeImageIndex() === index;
+    return this.activeImageIndex() === index;
   }
 
   isLeavingImage(index: number): boolean {
-    return this.transitionState() === 'fading-out' && this.leavingImageIndex() === index;
-  }
-
-  isEnteringImage(index: number): boolean {
-    return this.transitionState() === 'fading-in' && this.activeImageIndex() === index;
+    return this.leavingImageIndex() === index;
   }
 
   isImageLoaded(imagePath: string): boolean {
@@ -113,21 +108,20 @@ export class ContactBlock implements OnInit, OnDestroy {
     const currentIndex = this.activeImageIndex();
     const nextIndex = (currentIndex + 1) % this.images.length;
 
+    // Wacht tot de volgende foto geladen is, anders zou de kaart even leeg zijn.
+    if (!this.isImageLoaded(this.images[nextIndex])) return;
+
     this.isTransitioning = true;
     this.leavingImageIndex.set(currentIndex);
-    this.transitionState.set('fading-out');
+    this.activeImageIndex.set(nextIndex);
+    this.transitionState.set('fading-in');
 
     this.phaseTimeout = setTimeout(() => {
-      this.activeImageIndex.set(nextIndex);
-      this.transitionState.set('fading-in');
-
-      this.phaseTimeout = setTimeout(() => {
-        this.leavingImageIndex.set(null);
-        this.transitionState.set('idle');
-        this.isTransitioning = false;
-        this.phaseTimeout = null;
-      }, this.fadeInDuration);
-    }, this.fadeOutDuration);
+      this.leavingImageIndex.set(null);
+      this.transitionState.set('idle');
+      this.isTransitioning = false;
+      this.phaseTimeout = null;
+    }, this.fadeInDuration);
   }
 
   private clearTimers(): void {

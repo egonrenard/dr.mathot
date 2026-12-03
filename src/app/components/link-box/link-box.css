@@ -7,7 +7,7 @@
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  background: var(--background-light);
+  background: var(--primary-40-color);
   border-radius: 4px;
   box-shadow: 1px 1px 6px #00000017;
   border-radius: 12px;
