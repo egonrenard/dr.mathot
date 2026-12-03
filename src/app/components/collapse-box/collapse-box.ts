@@ -1,9 +1,10 @@
-import { Component, ElementRef, Input, inject } from '@angular/core';
+import { Component, ElementRef, Input, inject, ChangeDetectionStrategy } from '@angular/core';
 
 @Component({
   selector: 'collapse-box',
   imports: [],
   templateUrl: './collapse-box.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './collapse-box.css',
 })
 export class CollapseBox {

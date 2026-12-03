@@ -1,4 +1,4 @@
-import { Component, computed, inject } from '@angular/core';
+import { Component, computed, inject, ChangeDetectionStrategy } from '@angular/core';
 import { NavigationBar } from '../navigation-bar/navigation-bar';
 import { NavigationBarMobile } from '../navigation-bar-mobile/navigation-bar-mobile';
 import { LanguageService, SupportedLanguage } from '../../services/language';
@@ -7,6 +7,7 @@ import { LanguageService, SupportedLanguage } from '../../services/language';
   selector: 'page-header',
   imports: [NavigationBar, NavigationBarMobile],
   templateUrl: './page-header.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './page-header.css',
 })
 export class PageHeader {

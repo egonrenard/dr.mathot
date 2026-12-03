@@ -1,4 +1,4 @@
-import { Component, ElementRef, OnDestroy, afterNextRender, inject } from '@angular/core';
+import { Component, ElementRef, OnDestroy, afterNextRender, inject, ChangeDetectionStrategy } from '@angular/core';
 import { LanguageService, SupportedLanguage } from '../../services/language';
 import { PdfBox } from '../../components/pdf-box/pdf-box';
 import { LinkBox } from '../../components/link-box/link-box';
@@ -7,6 +7,7 @@ import { LinkBox } from '../../components/link-box/link-box';
   selector: 'pratical-info',
   imports: [PdfBox, LinkBox],
   templateUrl: './pratical-info.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './pratical-info.css',
 })
 export class PraticalInfo implements OnDestroy {

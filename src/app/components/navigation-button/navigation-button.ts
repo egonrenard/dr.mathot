@@ -1,10 +1,11 @@
-import { Component, EventEmitter, HostBinding, Input, Output } from '@angular/core';
+import { Component, EventEmitter, HostBinding, Input, Output, ChangeDetectionStrategy } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 
 @Component({
   selector: 'navigation-button',
   imports: [RouterLink, RouterLinkActive],
   templateUrl: './navigation-button.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './navigation-button.css',
 })
 export class NavigationButton {

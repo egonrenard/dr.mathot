@@ -7,6 +7,7 @@ import {
   PLATFORM_ID,
   ViewChild,
   inject,
+  ChangeDetectionStrategy
 } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { LanguageService } from '../../services/language';
@@ -15,6 +16,7 @@ import { LanguageService } from '../../services/language';
   selector: 'contact-page',
   imports: [],
   templateUrl: './contact.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './contact.css',
 })
 export class Contact implements AfterViewInit, OnDestroy {

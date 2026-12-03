@@ -1,4 +1,4 @@
-import { Component, Input, inject } from '@angular/core';
+import { Component, Input, inject, ChangeDetectionStrategy } from '@angular/core';
 import { NavigationButton } from '../navigation-button/navigation-button';
 import { LanguageService } from '../../services/language';
 
@@ -6,6 +6,7 @@ import { LanguageService } from '../../services/language';
   selector: 'navigation-bar',
   imports: [NavigationButton],
   templateUrl: './navigation-bar.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './navigation-bar.css',
 })
 export class NavigationBar {

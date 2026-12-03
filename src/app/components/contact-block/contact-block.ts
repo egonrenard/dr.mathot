@@ -1,4 +1,4 @@
-import { Component, Input, OnInit, OnDestroy, signal } from '@angular/core';
+import { Component, Input, OnInit, OnDestroy, signal, ChangeDetectionStrategy } from '@angular/core';
 
 interface ScheduleEntry {
   day: string;
@@ -11,6 +11,7 @@ type TransitionState = 'idle' | 'fading-out' | 'fading-in';
   selector: 'contact-block',
   imports: [],
   templateUrl: './contact-block.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './contact-block.css',
 })
 export class ContactBlock implements OnInit, OnDestroy {

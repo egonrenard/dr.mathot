@@ -1,11 +1,12 @@
 import { LanguageService } from '../../services/language';
-import { Component, ElementRef, OnDestroy, afterNextRender, inject } from '@angular/core';
+import { Component, ElementRef, OnDestroy, afterNextRender, inject, ChangeDetectionStrategy } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'home-page',
   imports: [RouterLink],
   templateUrl: './home.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './home.css',
 })
 export class Home implements OnDestroy {

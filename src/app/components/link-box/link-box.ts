@@ -1,9 +1,10 @@
-import { Component, Input, ElementRef } from '@angular/core';
+import { Component, Input, ElementRef, ChangeDetectionStrategy } from '@angular/core';
 
 @Component({
   selector: 'link-box',
   imports: [],
   templateUrl: './link-box.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './link-box.css',
 })
 export class LinkBox {

@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output, inject } from '@angular/core';
+import { Component, EventEmitter, Input, Output, inject, ChangeDetectionStrategy } from '@angular/core';
 import { NavigationButton } from '../navigation-button/navigation-button';
 import { LanguageService } from '../../services/language';
 
@@ -6,6 +6,7 @@ import { LanguageService } from '../../services/language';
   selector: 'navigation-bar-mobile',
   imports: [NavigationButton],
   templateUrl: './navigation-bar-mobile.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './navigation-bar-mobile.css',
 })
 export class NavigationBarMobile {

@@ -1,10 +1,11 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { LanguageService, SupportedLanguage } from '../../services/language';
 
 @Component({
   selector: 'app-privacy',
   imports: [],
   templateUrl: './privacy.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './privacy.css',
 })
 export class Privacy {

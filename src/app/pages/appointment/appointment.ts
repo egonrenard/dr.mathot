@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { ContactBlock } from '../../components/contact-block/contact-block';
 import { LanguageService } from '../../services/language';
 
@@ -6,6 +6,7 @@ import { LanguageService } from '../../services/language';
   selector: 'app-appointment',
   imports: [ContactBlock],
   templateUrl: './appointment.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './appointment.css',
 })
 export class Appointment {

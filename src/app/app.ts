@@ -1,4 +1,4 @@
-import { Component, effect, signal } from '@angular/core';
+import { Component, effect, signal, ChangeDetectionStrategy } from '@angular/core';
 import { NavigationEnd, Router } from '@angular/router';
 import { PageWrapper } from './components/page-wrapper/page-wrapper';
 import { LanguageService, type SupportedLanguage } from './services/language';
@@ -8,6 +8,7 @@ import { SeoService } from './services/seo';
   selector: 'app-root',
   imports: [PageWrapper],
   templateUrl: './app.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './app.css',
 })
 export class App {

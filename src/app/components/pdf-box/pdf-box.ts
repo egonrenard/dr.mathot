@@ -1,9 +1,10 @@
-import { Component, ElementRef, Input } from '@angular/core';
+import { Component, ElementRef, Input, ChangeDetectionStrategy } from '@angular/core';
 
 @Component({
   selector: 'pdf-box',
   imports: [],
   templateUrl: './pdf-box.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './pdf-box.css',
 })
 export class PdfBox {
