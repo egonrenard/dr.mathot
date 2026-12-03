@@ -3,8 +3,18 @@
   <div class="pi-hero">
   <!-- Foto met titel en inleiding erop -->
   <header class="pi-photo">
+    <!-- Op de gsm is het vlak staand en vult de foto (cover) de hoogte, dus is
+         ze daar breder dan het scherm: vandaar ~120vh i.p.v. 100vw. -->
     <img
-      src="/images/Dr.Olivia3.jpg"
+      src="/images/Dr.Olivia3-1600.jpg"
+      srcset="
+        /images/Dr.Olivia3-1000.jpg 1000w,
+        /images/Dr.Olivia3-1600.jpg 1600w,
+        /images/Dr.Olivia3-2400.jpg 2400w
+      "
+      sizes="(max-width: 767px) 120vh, 100vw"
+      width="1600"
+      height="1067"
       alt="{{ languageService.t('home.profileImageAlt') }}"
       fetchpriority="high"
     />
