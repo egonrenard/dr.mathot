@@ -62,7 +62,7 @@
     "hoursCardTitle": "Openingsuren per praktijk",
     "clinic1Name": "Arsenal Clinic - Etterbeek",
     "clinic1Hours": "Dinsdag en Donderdag 8u-17u",
-    "clinic2Name": "Dermatology Research Institute - Ukkel",
+    "clinic2Name": "Dermatology & Research Institute - Ukkel",
     "clinic2Hours": "Woensdagen en Vrijdag 8u-18u ",
     "urgentCardTitle": "Urgentie en gegevensbescherming",
     "emergencyLifeThreatening": "Bij levensgevaar",
@@ -151,7 +151,7 @@
         "notes": "Afspraken kunnen online of via het secretariaat worden gemaakt."
       },
       "clinic2": {
-        "label": "Dermatology Research Institute – Ukkel",
+        "label": "Dermatology & Research Institute – Ukkel",
         "schedule": {
           "day1": {
             "day": "Woensdag",
@@ -164,7 +164,7 @@
         },
         "address": "Chaussée de Waterloo 835, 1180 Ukkel",
         "phone": "+32 (0)2 512 22 83",
-        "email": "info@dr-institute.com",
+        "email": "info@dermatology-research.com",
         "notes": "Afspraken kunnen via het secretariaat van de praktijk worden gemaakt."
       },
       "medicalDisclaimerTitle": "Medisch advies en gegevensbescherming",

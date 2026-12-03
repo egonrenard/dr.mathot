@@ -90,7 +90,7 @@
     "hoursCardTitle": "Opening hours by practice",
     "clinic1Name": "Arsenal Clinic - Etterbeek",
     "clinic1Hours": "Tuesday and Thursday 8 AM-5 PM",
-    "clinic2Name": "Dermatology Research Institute - Uccle",
+    "clinic2Name": "Dermatology & Research Institute - Uccle",
     "clinic2Hours": "Wednesday andFriday 8 AM-6 PM",
     "urgentCardTitle": "Urgency and data protection",
     "emergencyLifeThreatening": "Life-threatening emergency",
@@ -151,7 +151,7 @@
         "notes": "Appointments can be made online or via the secretariat."
       },
       "clinic2": {
-        "label": "Dermatology Research Institute – Uccle",
+        "label": "Dermatology & Research Institute – Uccle",
         "schedule": {
           "day1": {
             "day": "Wednesday",
@@ -164,7 +164,7 @@
         },
         "address": "Chaussée de Waterloo 835, 1180 Uccle",
         "phone": "+32 (0)2 512 22 83",
-        "email": "info@dr-institute.com",
+        "email": "info@dermatology-research.com",
         "notes": "Appointments can be made via the practice secretariat."
       },
       "medicalDisclaimerTitle": "Medical Advice and Data Protection",
