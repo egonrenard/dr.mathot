@@ -1,10 +1,8 @@
+
 :host {
   box-sizing: border-box;
   display: block;
   width: 100%;
-
-  /* Zijmarge van de inhoud, gelijk aan de rest van de site */
-  --home-side: 6vw;
 }
 
 .home-page {
@@ -12,26 +10,7 @@
   flex-direction: column;
 }
 
-/* ===== Eerste scherm: foto + band ===== */
-/* --header-h = hoogte van de header, gemeten in index.html (vóór de eerste
-   paint) en bijgehouden in page-header.ts.
-   Samen vullen foto en band precies de rest van het scherm. */
-.home-hero {
-  display: flex;
-  flex-direction: column;
-  height: calc(100vh - var(--header-h, 180px));
-  height: calc(100dvh - var(--header-h, 180px));
-  min-height: 560px;
-}
-
-/* ===== Foto met tekst erop ===== */
-.home-photo {
-  position: relative;
-  flex: 1 1 auto;
-  min-height: 0;
-  overflow: hidden;
-}
-
+/* ===== Foto ===== */
 .home-photo picture,
 .home-photo img {
   display: block;
@@ -44,123 +23,19 @@
   object-position: center 30%;
 }
 
-/* Donkere overlay: sterkst linksonder (achter de tekst), naar rechtsboven toe
-   verdwijnt hij zodat de foto zelf helder blijft */
+
 .home-photo-overlay {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: flex-end;
-  padding: 0 var(--home-side) 2rem;
   background:
     linear-gradient(0deg, rgba(30, 20, 23, 0.8) 0%, rgba(30, 20, 23, 0.45) 40%, rgba(30, 20, 23, 0) 68%),
     linear-gradient(90deg, rgba(30, 20, 23, 0.5) 0%, rgba(30, 20, 23, 0) 60%);
 }
 
-.home-photo-text {
-  width: 100%;
-  max-width: 640px;
-  display: flex;
-  flex-direction: column;
-  gap: 0.6rem;
-}
-
-.home-eyebrow {
-  margin: 0;
-  font-family: var(--font-type-title);
-  font-size: 1.05rem;
-  font-weight: 500;
-  color: var(--primary-color);
-  letter-spacing: 0.02em;
-}
-
-.home-photo-text h1 {
-  margin: 0;
-  font-weight: 400;
-  font-size: clamp(2.2rem, calc(1.6rem + 2.4vw), 4rem);
-  line-height: 1.08;
-  color: var(--olivia-cream);
-  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
-}
-
-.home-intro {
-  margin: 0.2rem 0 0;
-  font-size: clamp(1rem, calc(0.95rem + 0.3vw), 1.15rem);
-  line-height: 1.6;
-  color: var(--olivia-cream);
-  opacity: 0.95;
-}
-
-/* Knoppen: crème gevuld + crème rand, hover zoals op Praktische info */
-.home-buttons {
-  display: flex;
-  flex-direction: column;
-  gap: 0.7rem;
-  margin-top: 0.8rem;
-}
-
-/* Op de gsm grote, makkelijk aan te tikken knoppen; vanaf 768px wat kleiner */
-.home-btn {
-  font-family: var(--font-type-title);
-  font-weight: 500;
-  font-size: 1.2rem;
-  letter-spacing: 0.5px;
-  min-height: 56px;
-  padding: 1rem 1.7rem;
-  border-radius: 999px;
-  transition:
-    background-color 0.2s ease,
-    color 0.2s ease,
-    border-color 0.2s ease,
-    transform 0.3s ease,
-    box-shadow 0.3s ease;
-}
-
-.home-btn--solid {
-  color: var(--button-active);
-  background: var(--olivia-cream);
-  border: 1px solid var(--olivia-cream);
-  box-shadow: 1px 2px 6px rgba(0, 0, 0, 0.2);
-}
-
-.home-btn--outline {
-  color: var(--olivia-cream);
-  background: transparent;
-  border: 1px solid rgba(254, 248, 237, 0.7);
-  box-shadow: none;
-}
-
-.home-btn:hover,
-.home-btn:focus-visible {
-  color: var(--button-active);
-  background: var(--primary-color);
-  border-color: var(--primary-color);
-  transform: translateY(-1px);
-  box-shadow: 1px 2px 4px rgba(0, 0, 0, 0.212);
-  outline: none;
-}
-
-.home-photo-credit {
-  position: absolute;
-  right: 0.5rem;
-  top: 0.5rem;
-  font-size: 0.65rem;
-  color: white;
-  opacity: 0.85;
-  background: rgba(0, 0, 0, 0.534);
-  padding: 2px 6px;
-  border-radius: 3px;
-}
-
-/* ===== Donkerrode band met de praktijken ===== */
+/* ===== Band met de praktijken ===== */
 .home-band {
   display: none;
-  flex: 0 0 auto;
   grid-template-columns: minmax(0, 1fr);
+  align-content: center;
   gap: 1rem;
-  padding: 1.4rem var(--home-side);
-  background: var(--button-active);
-  color: var(--olivia-cream);
 }
 
 .home-clinic {
@@ -186,68 +61,15 @@
   gap: 0.6rem;
 }
 
-.home-chips a {
-  font-family: var(--font-type-title);
-  font-size: 0.95rem;
-  color: var(--olivia-cream);
-  text-decoration: none;
-  border: 1px solid rgba(254, 248, 237, 0.6);
-  border-radius: 999px;
-  padding: 0.45rem 1rem;
-  transition:
-    background-color 0.2s ease,
-    color 0.2s ease,
-    transform 0.3s ease,
-    box-shadow 0.3s ease;
-}
-
-.home-chips a:hover,
-.home-chips a:focus-visible {
-  color: var(--button-active);
-  background: var(--primary-color);
-  transform: translateY(-1px);
-  box-shadow: 1px 2px 4px rgba(0, 0, 0, 0.212);
-  outline: none;
-}
-
 /* ===== Grotere schermen ===== */
 @media (min-width: 768px) {
-  :host {
-    --home-side: 10vw;
-  }
-
-  .home-photo-overlay {
-    padding-bottom: 3rem;
-  }
-
-  .home-buttons {
-    flex-direction: row;
-    flex-wrap: wrap;
-  }
-
-  .home-btn {
-    font-size: 1.05rem;
-    min-height: 0;
-    padding: 0.8rem 1.7rem;
-  }
-
-  .home-photo-credit {
-    top: auto;
-    right: 1vw;
-    bottom: 10px;
-    font-size: 0.75rem;
-  }
-
   .home-band {
     display: grid;
-
   }
 }
 
 @media (min-width: 1024px) {
-  /* Hoofd meer naar rechts, weg van de tekst: de foto vult de hoogte en staat
-     rechts uitgelijnd (niet ingezoomd). Links vult de grijze muurkleur aan en
-     de linkerrand van de foto loopt daar zacht in over. */
+
   .home-photo {
     background: #a5a8a8;
   }
@@ -258,8 +80,7 @@
     right: 0;
     width: auto;
     max-width: none;
-    /* Iets groter dan het vlak: onderaan valt een stukje schouder weg.
-       Hoger getal = groter. */
+
     height: 108%;
     -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 22%);
     mask-image: linear-gradient(90deg, transparent 0%, #000 22%);
@@ -267,25 +88,15 @@
 
   /* Overlay vooral links (achter de tekst), zodat haar gezicht rechts helder blijft */
   .home-photo-overlay {
-    padding-bottom: 3.5rem;
     background:
       linear-gradient(90deg, rgba(30, 20, 23, 0.78) 0%, rgba(30, 20, 23, 0.55) 35%, rgba(30, 20, 23, 0) 62%),
       linear-gradient(0deg, rgba(30, 20, 23, 0.35) 0%, rgba(30, 20, 23, 0) 35%);
-  }
-
-  .home-photo-text {
-    gap: 0.8rem;
-  }
-
-  .home-eyebrow {
-    font-size: 1.2rem;
   }
 
   .home-band {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
     gap: 2.5rem;
     align-items: center;
-    padding: 1.6rem var(--home-side);
   }
 
   .home-clinic-name {
@@ -294,23 +105,5 @@
 
   .home-chips {
     justify-content: flex-end;
-  }
-}
-
-@media (min-width: 1240px) {
-  :host {
-    --home-side: 12vw;
-  }
-}
-
-@media (min-width: 1440px) {
-  :host {
-    --home-side: 14vw;
-  }
-}
-
-@media (min-width: 1800px) {
-  :host {
-    --home-side: 16vw;
   }
 }

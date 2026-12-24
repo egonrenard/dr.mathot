@@ -9,8 +9,6 @@
   --olivia-black: #37393e;
   /* Primary Colors */
   --primary-color: #e8b4bc;
-  /* Primary op 80/60/40 % "transparantie", maar als vaste kleur:
-     #e8b4bc gemengd met wit, zoals het er transparant op wit zou uitzien */
   --primary-80-color: #edc3c9;
   --primary-60-color: #f1d2d7;
   --primary-40-color: #f6e1e4;
@@ -162,4 +160,231 @@ button:active {
   padding: 25px;
   border: 1px solid var(--background-warm);
   margin-bottom: 20px;
+}
+
+/* ===== Bannerknoppen (bv. op de foto van de homepagina) =====
+   Op de gsm grote, makkelijk aan te tikken knoppen; vanaf 768px wat kleiner */
+.btn-banner {
+  font-family: var(--font-type-title);
+  font-weight: 500;
+  font-size: 1.2rem;
+  letter-spacing: 0.5px;
+  min-height: 56px;
+  padding: 1rem 1.7rem;
+  border-radius: 999px;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.btn-banner--solid {
+  color: var(--button-active);
+  background: var(--olivia-cream);
+  border: 1px solid var(--olivia-cream);
+  box-shadow: 1px 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.btn-banner--outline {
+  color: var(--olivia-cream);
+  background: transparent;
+  border: 1px solid rgba(254, 248, 237, 0.7);
+  box-shadow: none;
+}
+
+.btn-banner:hover,
+.btn-banner:focus-visible,
+.btn-banner:active {
+  color: var(--button-active);
+  background: var(--primary-color);
+  border-color: var(--primary-color);
+  transform: translateY(-1px);
+  box-shadow: 1px 2px 4px rgba(0, 0, 0, 0.212);
+  outline: none;
+}
+
+@media (min-width: 768px) {
+  .btn-banner {
+    font-size: 1.05rem;
+    min-height: 0;
+    padding: 0.8rem 1.7rem;
+  }
+}
+
+
+.btn-band {
+  display: inline-block;
+  font-family: var(--font-type-title);
+  font-size: 0.95rem;
+  font-weight: 400;
+  letter-spacing: normal;
+  line-height: 1.6;
+  color: var(--olivia-cream);
+  background: transparent;
+  text-decoration: none;
+  border: 1px solid rgba(254, 248, 237, 0.6);
+  border-radius: 99px;
+  box-shadow: none;
+  cursor: pointer;
+  padding: 0.45rem 1rem;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.btn-band:hover,
+.btn-band:focus-visible,
+.btn-band:active {
+  color: var(--button-active);
+  background: var(--primary-color);
+  transform: translateY(-1px);
+  box-shadow: 1px 2px 4px rgba(0, 0, 0, 0.212);
+  outline: none;
+}
+
+:root {
+  --page-side: 6vw;
+  /* Hoogte van de donkerrode band onder de banner */
+  --band-h: 6.5rem;
+}
+
+@media (min-width: 768px) {
+  :root { --page-side: 10vw; }
+}
+@media (min-width: 1240px) {
+  :root { --page-side: 12vw; }
+}
+@media (min-width: 1440px) {
+  :root { --page-side: 14vw; }
+}
+@media (min-width: 1800px) {
+  :root { --page-side: 16vw; }
+}
+
+
+.banner {
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - var(--header-h, 180px));
+  height: calc(100dvh - var(--header-h, 180px));
+  /* Per pagina aan te passen met --banner-min-h */
+  min-height: var(--banner-min-h, 560px);
+}
+
+.banner-photo {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  margin: 0;
+  overflow: hidden;
+}
+
+.banner-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  padding: 0 var(--page-side) 2rem;
+}
+
+.banner-text {
+  width: 100%;
+  max-width: 640px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.banner-eyebrow {
+  margin: 0;
+  font-family: var(--font-type-title);
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: var(--primary-color);
+  letter-spacing: 0.02em;
+}
+
+.banner-title {
+  margin: 0;
+  font-weight: 400;
+  font-size: clamp(2.2rem, calc(1.6rem + 2.4vw), 4rem);
+  line-height: 1.08;
+  color: var(--olivia-cream);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
+}
+
+.banner-intro {
+  margin: 0.2rem 0 0;
+  font-size: clamp(1rem, calc(0.95rem + 0.3vw), 1.15rem);
+  line-height: 1.6;
+  color: var(--olivia-cream);
+  opacity: 0.95;
+}
+
+.banner-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  margin-top: 0.8rem;
+}
+
+.banner-credit {
+  position: absolute;
+  right: 0.5rem;
+  top: 0.5rem;
+  font-size: 0.65rem;
+  color: white;
+  opacity: 0.85;
+  background: rgba(0, 0, 0, 0.534);
+  padding: 2px 6px;
+  border-radius: 3px;
+}
+
+
+.band {
+  flex: 0 0 auto;
+  min-height: var(--band-h);
+  padding: 1.4rem var(--page-side);
+  background: var(--button-active);
+  color: var(--olivia-cream);
+}
+
+@media (min-width: 768px) {
+  .banner-overlay {
+    padding-bottom: 3rem;
+  }
+
+  .banner-buttons {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .banner-credit {
+    top: auto;
+    right: 1vw;
+    bottom: 10px;
+    font-size: 0.75rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .banner-overlay {
+    padding-bottom: 3.5rem;
+  }
+
+  .banner-text {
+    gap: 0.8rem;
+  }
+
+  .banner-eyebrow {
+    font-size: 1.2rem;
+  }
+
+  .band {
+    padding: 1.6rem var(--page-side);
+  }
 }

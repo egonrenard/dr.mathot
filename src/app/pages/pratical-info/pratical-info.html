@@ -1,10 +1,9 @@
 <div class="pratical-info-page">
   <!-- Eerste scherm: foto + knoppenband vullen samen de ruimte onder de header -->
-  <div class="pi-hero">
+  <div class="banner">
   <!-- Foto met titel en inleiding erop -->
-  <header class="pi-photo">
-    <!-- Op de gsm is het vlak staand en vult de foto (cover) de hoogte, dus is
-         ze daar breder dan het scherm: vandaar ~120vh i.p.v. 100vw. -->
+  <header class="banner-photo pi-photo">
+
     <img
       src="/images/Dr.Olivia3-1600.jpg"
       srcset="
@@ -18,32 +17,50 @@
       alt="{{ languageService.t('home.profileImageAlt') }}"
       fetchpriority="high"
     />
-    <div class="pi-photo-overlay">
-      <div class="pi-photo-text">
-        <h1>{{ languageService.t('pages.practicalInfo.title') }}</h1>
-        <p class="pi-intro-text">{{ languageService.t('pages.practicalInfo.intro') }}</p>
+    <div class="banner-overlay pi-photo-overlay">
+      <div class="banner-text">
+        <p class="banner-eyebrow">{{ languageService.t('pages.practicalInfo.eyebrow') }}</p>
+        <h1 class="banner-title pi-title">{{ languageService.t('pages.practicalInfo.title') }}</h1>
+        <p class="banner-intro">{{ languageService.t('pages.practicalInfo.intro') }}</p>
+        <div class="banner-buttons">
+          <button
+            type="button"
+            class="btn-banner btn-banner--solid"
+            [routerLink]="languageService.getLocalizedRoute('appointment')"
+          >
+            {{ languageService.t('home.book-appointment') }}
+          </button>
+          <button
+            type="button"
+            class="btn-banner btn-banner--outline"
+            [routerLink]="languageService.getLocalizedRoute('contact')"
+          >
+            {{ languageService.t('nav.contact') }}
+          </button>
+        </div>
       </div>
     </div>
-    <span class="pi-photo-credit">© Bernal Revert</span>
+    <span class="banner-credit">© Bernal Revert</span>
   </header>
 
   <!-- Snelkoppelingen -->
-  <div class="pi-band pi-intro">
-    <div class="pi-inner">
-      <nav class="pi-chips">
-        <button type="button" (click)="scrollToSection('pi-appointments')">
+  <div class="band pi-intro">
+    <div class="pi-inner pi-intro-inner">
+      <span class="pi-intro-label">{{ languageService.t('pages.practicalInfo.onThisPage') }}</span>
+      <nav class="pi-chips" [attr.aria-label]="languageService.t('pages.practicalInfo.onThisPage')">
+        <button type="button" class="btn-band" (click)="scrollToSection('pi-appointments')">
           {{ languageService.t('pages.practicalInfo.section1Title') }}
         </button>
-        <button type="button" (click)="scrollToSection('pi-preparation')">
+        <button type="button" class="btn-band" (click)="scrollToSection('pi-preparation')">
           {{ languageService.t('pages.practicalInfo.section2Title') }}
         </button>
-        <button type="button" (click)="scrollToSection('pi-results')">
+        <button type="button" class="btn-band" (click)="scrollToSection('pi-results')">
           {{ languageService.t('pages.practicalInfo.section3Title') }}
         </button>
-        <button type="button" (click)="scrollToSection('pi-fees')">
+        <button type="button" class="btn-band" (click)="scrollToSection('pi-fees')">
           {{ languageService.t('pages.practicalInfo.section4Title') }}
         </button>
-        <button type="button" (click)="scrollToSection('pi-documents')">
+        <button type="button" class="btn-band" (click)="scrollToSection('pi-documents')">
           {{ languageService.t('pages.practicalInfo.section5Title') }}
         </button>
       </nav>

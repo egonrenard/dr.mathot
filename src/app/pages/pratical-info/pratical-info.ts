@@ -1,11 +1,12 @@
 import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { LanguageService, SupportedLanguage } from '../../services/language';
 import { PdfBox } from '../../components/pdf-box/pdf-box';
 import { LinkBox } from '../../components/link-box/link-box';
 
 @Component({
   selector: 'pratical-info',
-  imports: [PdfBox, LinkBox],
+  imports: [RouterLink, PdfBox, LinkBox],
   templateUrl: './pratical-info.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './pratical-info.css',

@@ -1,8 +1,8 @@
 <main class="home-page">
   <!-- Eerste scherm: foto + donkerrode band vullen samen de ruimte onder de header -->
-  <div class="home-hero">
+  <div class="banner">
     <!-- Foto met donkere overlay en de tekst erop -->
-    <section class="home-photo">
+    <section class="banner-photo home-photo">
       <picture>
         <source media="(max-width: 767px)" srcset="/images/Dr.Olivia-portrait.jpg" />
         <img
@@ -15,22 +15,22 @@
           fetchpriority="high"
         />
       </picture>
-      <div class="home-photo-overlay">
-        <div class="home-photo-text">
-          <p class="home-eyebrow">{{ languageService.t('home.header') }}</p>
-          <h1>{{ languageService.t('home.name') }}</h1>
-          <p class="home-intro">{{ languageService.t('home.description-line1') }}</p>
-          <div class="home-buttons">
+      <div class="banner-overlay home-photo-overlay">
+        <div class="banner-text">
+          <p class="banner-eyebrow">{{ languageService.t('home.header') }}</p>
+          <h1 class="banner-title">{{ languageService.t('home.name') }}</h1>
+          <p class="banner-intro">{{ languageService.t('home.description-line1') }}</p>
+          <div class="banner-buttons">
             <button
               type="button"
-              class="home-btn home-btn--solid"
+              class="btn-banner btn-banner--solid"
               [routerLink]="languageService.getLocalizedRoute('appointment')"
             >
               {{ languageService.t('home.book-appointment') }}
             </button>
             <button
               type="button"
-              class="home-btn home-btn--outline"
+              class="btn-banner btn-banner--outline"
               [routerLink]="languageService.getLocalizedRoute('about')"
             >
               {{ languageService.t('home.more-info') }}
@@ -38,11 +38,11 @@
           </div>
         </div>
       </div>
-      <span class="home-photo-credit">© Bernal Revert</span>
+      <span class="banner-credit">© Bernal Revert</span>
     </section>
 
     <!-- Donkerrode band met de praktijken -->
-    <section class="home-band">
+    <section class="band home-band">
       <div class="home-clinic">
         <span class="home-clinic-name">{{ languageService.t('footer.clinic1Name') }}</span>
         <span class="home-clinic-hours">{{ languageService.t('footer.clinic1Hours') }}</span>
@@ -52,10 +52,10 @@
         <span class="home-clinic-hours">{{ languageService.t('footer.clinic2Hours') }}</span>
       </div>
       <nav class="home-chips">
-        <a [routerLink]="languageService.getLocalizedRoute('practical-info')">
+        <a class="btn-band" [routerLink]="languageService.getLocalizedRoute('practical-info')">
           {{ languageService.t('nav.practicalInfo') }}
         </a>
-        <a [routerLink]="languageService.getLocalizedRoute('contact')">
+        <a class="btn-band" [routerLink]="languageService.getLocalizedRoute('contact')">
           {{ languageService.t('nav.contact') }}
         </a>
       </nav>

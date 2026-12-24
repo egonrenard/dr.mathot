@@ -176,6 +176,8 @@
       "ImageAlt": "Dr. Olivia Mathot dans son cabinet, prête à accueillir les patients."
     },
     "practicalInfo": {
+      "eyebrow": "Avant votre consultation",
+      "onThisPage": "Sur cette page",
       "title": "Informations pratiques",
       "intro": "Afin de vous accueillir dans les meilleures conditions, nous vous invitons à lire les informations pratiques ci-dessous avant votre rendez-vous.",
       "section1Title": "Rendez-vous",
