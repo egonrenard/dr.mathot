@@ -79,39 +79,38 @@
 .language-button {
   border: none;
   box-shadow: 1px 2px 4px rgba(0, 0, 0, 0.089);
-  border-radius: 999px;
+  border-radius: 8px;
   padding: 0.5rem 1rem;
   font-size: 0.75rem;
   line-height: 1;
   background: var(--background-light);
-  color: var(--olivia-black);
+  color: var(--button-active);
   cursor: pointer;
   transition: all 0.3s ease;
   text-decoration: none;
   font-size: 0.8rem;
   opacity: 0.95;
   font-weight: bold;
-  border: 0.5px solid var(--button-primary);
+  border: 0.5px solid var(--primary-color);
 }
 
 .language-button:hover {
-  background-color: var(--button-hover);
-  box-shadow: 1px 2px 4px rgba(0, 0, 0, 0.212);
-  color: var(--olivia-cream);
+  background-color: var(--primary-color);
+  transform: translateY(-1px);
 }
 
 .language-button.active {
-  opacity: 1;
   color: var(--olivia-cream);
   background-color: var(--button-primary);
+  border-color: var(--button-active);
 }
 
+/* Zelfde hover als de andere taalknoppen: roze vlak met donkerrode tekst */
 .language-button.active:hover {
-  background-color: var(--button-hover);
+  color: var(--button-active);
+  background-color: var(--primary-color);
+  border-color: var(--primary-color);
   transform: translateY(-1px);
-  color: var(--olivia-cream);
-  box-shadow: 1px 2px 4px rgba(0, 0, 0, 0.212);
-  color: var(--olivia-cream);
 }
 
 .hamburger-menu {

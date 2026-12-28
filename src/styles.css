@@ -162,8 +162,6 @@ button:active {
   margin-bottom: 20px;
 }
 
-/* ===== Bannerknoppen (bv. op de foto van de homepagina) =====
-   Op de gsm grote, makkelijk aan te tikken knoppen; vanaf 768px wat kleiner */
 .btn-banner {
   font-family: var(--font-type-title);
   font-weight: 500;
@@ -171,7 +169,8 @@ button:active {
   letter-spacing: 0.5px;
   min-height: 56px;
   padding: 1rem 1.7rem;
-  border-radius: 999px;
+    box-shadow: 1px 2px 4px rgba(0, 0, 0, 0.089);
+
   transition:
     background-color 0.2s ease,
     color 0.2s ease,
@@ -225,10 +224,10 @@ button:active {
   background: transparent;
   text-decoration: none;
   border: 1px solid rgba(254, 248, 237, 0.6);
-  border-radius: 99px;
   box-shadow: none;
   cursor: pointer;
   padding: 0.45rem 1rem;
+  border-radius: 8px;
   transition:
     background-color 0.2s ease,
     color 0.2s ease,
