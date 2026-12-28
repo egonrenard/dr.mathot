@@ -130,7 +130,7 @@
   color: var(--button-active);
   background: #fbf6f7;
   border: 1px solid rgba(255, 255, 255, 0.6);
-  border-radius: 999px;
+  border-radius: 12px;
   padding: 0.75rem 1.6rem;
   cursor: pointer;
   transition:
